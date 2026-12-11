@@ -151,6 +151,18 @@ article[id] {
   background: var(--accent);
   border-color: var(--accent);
 }
+.navigationLinks .navSignOut {
+  min-height: 44px;
+  padding: 8px 14px;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.navigationLinks .navSignOut:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 .menuToggle {
   display: none;
 }

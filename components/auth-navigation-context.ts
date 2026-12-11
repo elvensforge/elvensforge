@@ -1,5 +1,8 @@
 "use client";
 
-import { createContext } from "react";
+import { createContext, type ReactNode } from "react";
 
-export const NavigationSignedIn = createContext<boolean | undefined>(undefined);
+export const NavigationAuth = createContext<{
+  isSignedIn: boolean | undefined;
+  signOutButton: ReactNode;
+} | null>(null);

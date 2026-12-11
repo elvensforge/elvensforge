@@ -1,11 +1,21 @@
 "use client";
 
-import { useAuth } from "@clerk/nextjs";
+import { SignOutButton, useAuth } from "@clerk/nextjs";
 import type { ReactNode } from "react";
-import { NavigationSignedIn } from "./auth-navigation-context";
+import { NavigationAuth } from "./auth-navigation-context";
+
+const signOutButton = (
+  <SignOutButton redirectUrl="/">
+    <button type="button" className="navigationButton navSignOut">Sign Out</button>
+  </SignOutButton>
+);
 
 export default function AuthNavigationProvider({ children }: { children: ReactNode }) {
   const { isSignedIn } = useAuth();
 
-  return <NavigationSignedIn value={isSignedIn}>{children}</NavigationSignedIn>;
+  return (
+    <NavigationAuth value={{ isSignedIn, signOutButton }}>
+      {children}
+    </NavigationAuth>
+  );
 }
