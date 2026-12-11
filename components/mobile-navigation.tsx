@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useContext, useEffect, useRef, useState } from "react";
-import { NavigationSignedIn } from "./auth-navigation-context";
+import { NavigationAuth } from "./auth-navigation-context";
 
 export default function MobileNavigation({
   shopPage = false,
@@ -11,7 +11,7 @@ export default function MobileNavigation({
   accountPage?: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  const signedIn = useContext(NavigationSignedIn);
+  const auth = useContext(NavigationAuth);
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -63,7 +63,7 @@ export default function MobileNavigation({
             {link.label === "Shop" && <span aria-hidden="true">↗</span>}
           </Link>
         ))}
-        {signedIn === false && (
+        {auth?.isSignedIn === false && (
           <>
             <Link href="/sign-in/" onClick={() => setOpen(false)}>
               Sign In
@@ -73,10 +73,13 @@ export default function MobileNavigation({
             </Link>
           </>
         )}
-        {signedIn === true && (
-          <Link href="/my-account/" prefetch={false} onClick={() => setOpen(false)}>
-            My Account
-          </Link>
+        {auth?.isSignedIn === true && (
+          <>
+            <Link href="/my-account/" prefetch={false} onClick={() => setOpen(false)}>
+              My Account
+            </Link>
+            {auth.signOutButton}
+          </>
         )}
       </div>
     </div>
